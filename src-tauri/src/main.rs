@@ -134,7 +134,11 @@ fn main() {
         is_autostart_launch()
     );
 
-    tauri::Builder::default()
+    let builder = tauri::Builder::default();
+    #[cfg(desktop)]
+    let builder = builder.plugin(tauri_plugin_updater::Builder::new().build());
+
+    builder
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
             app_windows::spawn_on_app(app, app_windows::open_dashboard);
         }))
