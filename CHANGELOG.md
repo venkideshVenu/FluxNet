@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-18
+
 ### Added
 
 - In-app updates. FluxNet checks for a new version when you open its window
@@ -14,6 +16,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   updates** checks on demand. Updates are signed, so FluxNet only installs
   releases built from this repository. Versions before this one can't update
   themselves; install this version by hand once.
+
+### Changed
+
+- Updated Tauri to 2.12.7 and the remaining dependencies to their latest
+  versions, including fixes for three security advisories in the development
+  tools.
 
 ## [0.3.2] - 2026-11-23
 
@@ -151,7 +159,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - First-run setup, start with Windows, and light, dark or system theme.
 - Windows installer.
 
-[Unreleased]: https://github.com/venkideshVenu/FluxNet/compare/v0.3.2...HEAD
+[Unreleased]: https://github.com/venkideshVenu/FluxNet/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/venkideshVenu/FluxNet/compare/v0.3.2...v0.4.0
 [0.3.2]: https://github.com/venkideshVenu/FluxNet/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/venkideshVenu/FluxNet/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/venkideshVenu/FluxNet/compare/v0.2.0...v0.3.0
