@@ -51,6 +51,11 @@ fixes only.
    [releases page](https://github.com/venkideshVenu/FluxNet/releases), then
    publish it.
 
+   Publish stable versions as a normal release, **not** a pre-release. The
+   in-app updater reads `latest.json` from the release GitHub marks as
+   "Latest", and GitHub never marks drafts or pre-releases as Latest. A
+   pre-release is offered to nobody.
+
 ## If something goes wrong
 
 - **The version check fails:** the tag and the files disagree. Delete the tag
@@ -59,6 +64,23 @@ fixes only.
 - **A bad release is already published:** don't delete or reuse its tag.
   Mark it as a pre-release so it stops being "Latest", and ship a patch
   version with the fix.
+
+## In-app updates
+
+The release workflow signs the installer with the updater key and attaches
+`FluxNet_x.y.z_x64-setup.exe.sig` and `latest.json`
+(`scripts/updater-manifest.mjs`). Installed copies check
+`releases/latest/download/latest.json` and only install an update whose
+signature matches the public key in `plugins.updater.pubkey` in
+`src-tauri/tauri.conf.json`.
+
+- The private key lives in the repository secrets `TAURI_SIGNING_PRIVATE_KEY`
+  and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` (empty), with the maintainer's
+  backup copy outside the repository. **If the key is lost, installed copies
+  can never update again**: users would have to reinstall by hand after a new
+  key is made with `pnpm tauri signer generate`.
+- Local builds (`pnpm build:desktop`) don't sign anything and don't need the
+  key.
 
 ## Code signing
 

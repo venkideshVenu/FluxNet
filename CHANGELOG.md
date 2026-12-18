@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- In-app updates. FluxNet checks for a new version when you open its window
+  and offers to install it from a banner. **Settings → About → Check for
+  updates** checks on demand. Updates are signed, so FluxNet only installs
+  releases built from this repository. Versions before this one can't update
+  themselves; install this version by hand once.
+
 ## [0.3.2] - 2026-11-23
 
 ### Fixed
