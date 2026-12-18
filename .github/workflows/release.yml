@@ -56,8 +56,18 @@ jobs:
       - name: Compile binary
         run: pnpm tauri build --no-bundle --verbose
 
+      # Signs the installer for the in-app updater, which writes a .sig file
+      # next to it. Local builds skip this, so they don't need the key.
       - name: Bundle installer
-        run: pnpm tauri bundle --verbose
+        shell: bash
+        run: pnpm tauri bundle --verbose --config '{"bundle":{"createUpdaterArtifacts":true}}'
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+
+      - name: Write updater manifest
+        shell: bash
+        run: node scripts/updater-manifest.mjs "${{ github.ref_name }}" src-tauri/target/release/bundle/nsis > src-tauri/target/release/bundle/nsis/latest.json
 
       - name: Write checksums
         shell: pwsh
@@ -86,6 +96,8 @@ jobs:
           files: |
             src-tauri/target/release/bundle/nsis/*.exe
             src-tauri/target/release/bundle/nsis/*.zip
+            src-tauri/target/release/bundle/nsis/*.sig
+            src-tauri/target/release/bundle/nsis/latest.json
             src-tauri/target/release/bundle/nsis/SHA256SUMS.txt
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

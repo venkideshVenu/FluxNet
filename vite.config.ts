@@ -28,6 +28,6 @@ export default defineConfig({
     // Node 25+ ships its own `localStorage` global, which is undefined without
     // --localstorage-file and shadows jsdom's implementation.
     execArgv: ["--no-experimental-webstorage"],
-    include: ["src/**/*.test.{ts,tsx}"],
+    include: ["src/**/*.test.{ts,tsx}", "scripts/**/*.test.mjs"],
   },
 });
