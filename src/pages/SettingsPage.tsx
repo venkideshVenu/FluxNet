@@ -3,6 +3,7 @@ import { getVersion } from "@tauri-apps/api/app";
 import {
   CalendarDays,
   Clock,
+  Download,
   Gauge,
   Info,
   MonitorDown,
@@ -13,7 +14,8 @@ import {
 } from "lucide-react";
 import { invoke } from "@/api";
 import { applyThemeMode } from "@/hooks";
-import { useNetworkStore, useSettingsStore } from "@/store";
+import { useNetworkStore, useSettingsStore, useUpdateStore } from "@/store";
+import type { UpdateStatus } from "@/store";
 import type {
   DateFormat,
   DisplayUnits,
@@ -31,6 +33,15 @@ import {
   SettingsGroup,
   ToggleSwitch,
 } from "@/components/fluent";
+
+const UPDATE_TEXT: Record<UpdateStatus, string> = {
+  idle: "FluxNet checks for a new version each time you open this window",
+  checking: "Checking for updates…",
+  upToDate: "You have the latest version",
+  available: "A new version is ready. Install it from the banner at the top",
+  installing: "Installing the update…",
+  error: "Couldn't check for updates. Check your connection and try again",
+};
 
 const REFRESH_OPTIONS = [
   { value: "0.5", label: "Every 0.5 seconds" },
@@ -80,6 +91,8 @@ export function SettingsPage() {
   const setStartOfWeek = useSettingsStore((s) => s.setStartOfWeek);
   const resetPeaks = useNetworkStore((s) => s.resetPeaks);
   const { showToast } = useToast();
+  const updateStatus = useUpdateStore((s) => s.status);
+  const checkForUpdates = useUpdateStore((s) => s.check);
 
   const [colorMode, setColorMode] = useState<ColorMode>(getStoredColorMode);
   const [startWithWindows, setStartWithWindows] = useState(false);
@@ -263,6 +276,20 @@ export function SettingsPage() {
           <span className="text-body text-fg-secondary select-text">
             {version ? `Version ${version}` : ""}
           </span>
+        </SettingsCard>
+        <SettingsCard
+          icon={<Download />}
+          header="Updates"
+          description={UPDATE_TEXT[updateStatus]}
+        >
+          <Button
+            disabled={
+              updateStatus === "checking" || updateStatus === "installing"
+            }
+            onClick={() => void checkForUpdates()}
+          >
+            Check for updates
+          </Button>
         </SettingsCard>
       </SettingsGroup>
     </Page>

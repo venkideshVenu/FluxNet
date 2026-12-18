@@ -1,6 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { useNetworkPoller, useOnboardingGuard, useThemeSync } from "@/hooks";
-import { Sidebar } from "@/components";
+import { Sidebar, UpdateBanner } from "@/components";
 import { ProgressRing } from "@/components/fluent";
 import {
   DashboardPage,
@@ -52,6 +52,7 @@ function DashboardContent() {
         id="main-content"
         className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto [scrollbar-gutter:stable] rounded-tl-card border-t border-l border-layer-stroke bg-layer"
       >
+        <UpdateBanner />
         <Routes>
           <Route path="/" element={<DashboardPage />} />
           <Route path="/usage" element={<HistoryPage />} />

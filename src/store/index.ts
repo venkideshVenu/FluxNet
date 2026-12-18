@@ -8,3 +8,5 @@ export type {
   StartOfWeek,
 } from "./settingsStore";
 export { usePingStore } from "./pingStore";
+export { useUpdateStore } from "./updateStore";
+export type { UpdateStatus } from "./updateStore";

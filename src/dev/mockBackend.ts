@@ -16,6 +16,7 @@
  *   &hud=vertical                   start the game overlay in its vertical layout
  *   &backdrop=none                  no desktop backdrop behind a widget (to
  *                                   place widgets on one shared backdrop)
+ *   &update=1                       offer an update to version 9.9.9
  */
 import { mockIPC, mockWindows } from "@tauri-apps/api/mocks";
 
@@ -297,6 +298,15 @@ function handle(cmd: string, args: Args): unknown {
       return null;
     case "plugin:app|version":
       return "0.1.2";
+    case "plugin:updater|check":
+      return params.get("update") === "1"
+        ? {
+            rid: 1,
+            currentVersion: "0.1.2",
+            version: "9.9.9",
+            rawJson: {},
+          }
+        : null;
     case "plugin:event|listen":
       return Math.floor(Math.random() * 1e9);
     default:
